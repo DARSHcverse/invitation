@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import Envelope from './Envelope.astro';
+import Hero from './Hero.astro';
+import EnglishCard from './EnglishCard.astro';
+import TamilCard from './TamilCard.astro';
+import Countdown from './Countdown.astro';
+import Calendar from './Calendar.astro';
+import Details from './Details.astro';
+import Closing from './Closing.astro';
+import MusicToggle from './MusicToggle.astro';
+import type { Invite } from '../content/invites';
+
+interface Props { invite: Invite }
+const { invite } = Astro.props;
+const ta = invite.lang === 'ta';
+---
+<Base title={invite.pageTitle} description={invite.description} lang={ta ? 'ta' : 'en'} theme={invite.theme} ogImage={`/og/${invite.id}.jpg`}>
+  <Envelope invite={invite} />
+  <canvas id="petals" class="fixed inset-0 z-[60] h-full w-full pointer-events-none" aria-hidden="true"></canvas>
+
+  <div class="page-bg" aria-hidden="true"></div>
+  <main id="top" tabindex="-1" class="relative mx-auto max-w-[520px] bg-ivory shadow-[0_0_80px_rgb(0_0_0/0.6)] outline-none">
+    <Hero invite={invite} />
+
+    <section id="invitation" class="paper px-4 py-14" aria-label="Invitation">
+      {ta ? (
+        <div class="grid gap-10">
+          <TamilCard invite={invite} />
+          <EnglishCard invite={invite} withDeity />
+        </div>
+      ) : (
+        <EnglishCard invite={invite} />
+      )}
+    </section>
+
+    <Countdown invite={invite} />
+    <Calendar invite={invite} />
+    <Details invite={invite} />
+    <Closing invite={invite} />
+  </main>
+
+  {invite.music && <MusicToggle src={invite.music} />}
+
+  <script>
+    import '../scripts/invite.ts';
+  </script>
+</Base>
+
+<style>
+  .page-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(color-mix(in srgb, var(--c-deep) 80%, transparent), color-mix(in srgb, var(--c-deep) 80%, transparent)),
+      var(--silk) center / cover;
+  }
+</style>

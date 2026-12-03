@@ -1,0 +1,44 @@
+---
+// 1200×630 Open Graph card, rendered once by `npm run og` into public/og/<id>.jpg.
+import '@fontsource-variable/noto-serif-tamil/wght.css';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { invites, type Invite } from '../../content/invites';
+import { COUPLE_TA } from '../../content/tamil';
+import { couplePhotos } from '../../lib/images';
+
+export function getStaticPaths() {
+  return invites.map((invite) => ({ params: { id: invite.id }, props: { invite } }));
+}
+interface Props { invite: Invite }
+const { invite } = Astro.props;
+const ta = invite.lang === 'ta';
+---
+<Base title="og" description="og" theme={invite.theme} lang={ta ? 'ta' : 'en'}>
+  <div class="og">
+    <Image src={couplePhotos[invite.photo]} alt="" width={520} class="og-photo" style={`object-position:${invite.photoFocus}`} />
+    <div class="og-copy">
+      {ta && <p class="text-gold-1 text-[30px] font-semibold mb-1" lang="ta">{invite.envelopeKickerTa}</p>}
+      <p class="eyebrow text-gold-2 !text-[22px]" lang="en">{invite.envelopeKicker}</p>
+      <p class="font-script gold-leaf text-[94px] leading-[1.2] px-4 [filter:drop-shadow(0_2px_6px_rgb(0_0_0/0.8))] whitespace-nowrap" lang="en">Darshan &amp; Vihini</p>
+      {ta && <p class="text-gold-1 text-[30px] font-bold" lang="ta">{COUPLE_TA}</p>}
+      <div class="ornament my-5 [&::before]:w-28 [&::after]:w-28" aria-hidden="true">◆</div>
+      <p class="text-ivory text-[40px] font-medium" lang="en">{invite.heroDate}</p>
+      <p class="text-gold-1/85 italic text-[32px]" lang="en">{invite.heroPlace}</p>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .og {
+    width: 1200px;
+    height: 630px;
+    display: grid;
+    grid-template-columns: 430px 1fr;
+    background: linear-gradient(color-mix(in srgb, var(--c-deep) 80%, transparent), color-mix(in srgb, var(--c-deep) 90%, transparent)), var(--silk) center / cover;
+    box-shadow: inset 0 0 0 14px var(--c-deep), inset 0 0 0 16px var(--color-gold-2);
+    overflow: hidden;
+  }
+  .og-photo { width: 100%; height: 630px; object-fit: cover; mask-image: linear-gradient(to right, #000 75%, transparent); }
+  .og-copy { display: grid; place-content: center; text-align: center; padding-right: 30px; }
+</style>

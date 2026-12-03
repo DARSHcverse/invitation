@@ -1,0 +1,103 @@
+---
+import '@fontsource-variable/noto-serif-tamil/wght.css';
+import Divider from './Divider.astro';
+import Emblem from './Emblem.astro';
+import type { Invite } from '../content/invites';
+import { PHONE } from '../content/invites';
+import {
+  BRIDE, DEITY, GREETING, GROOM, HOSTS, HOSTS_INTRO, KIN, KURAL, RECEPTION_PARAS, TITLES, WEDDING_PARAS, WELCOME, WELCOME_TITLE,
+} from '../content/tamil';
+interface Props { invite: Invite }
+const { invite } = Astro.props;
+const paras = invite.kind === 'wedding' ? WEDDING_PARAS : RECEPTION_PARAS;
+const title = TITLES[invite.kind];
+---
+<article class="tcard paper gold-frame" lang="ta">
+  <header class="text-center" data-reveal>
+    <Emblem name="ganesha" tone="deep" size="118px" class="mx-auto block" />
+    <p class="deity mt-3">{DEITY.map((d) => <span>{d}</span>)}</p>
+    <h3 class="text-main font-extrabold text-[clamp(22px,6.4vw,30px)] leading-snug mt-4">{title.ta}</h3>
+    <p class="font-script text-main text-[clamp(40px,11vw,50px)] leading-none mt-1" lang="en">{title.en}</p>
+
+    <blockquote class="kural">
+      <p class="font-semibold text-[14px] leading-loose"><span set:html={KURAL.ta} /> <span class="text-gold-3 font-normal">{KURAL.label}</span></p>
+      <p class="mt-2 italic text-[17px] text-ink/80 leading-snug" lang="en">{KURAL.en}<span class="block text-[13px] mt-1 text-gold-3 not-italic">{KURAL.credit}</span></p>
+    </blockquote>
+  </header>
+
+  <div class="body">
+    <p class="font-bold mt-8 text-center" data-reveal>{GREETING}</p>
+    <p class="para" data-reveal set:html={paras.before} />
+
+    <Divider plain />
+    <div class="grid gap-2 text-center" data-reveal>
+      <div class="fam">
+        <p set:html={GROOM.lineage} />
+        <p class="who">{GROOM.name} <small lang="en">{GROOM.degree}</small></p>
+      </div>
+      <Emblem name="vel" tone="deep" size="104px" class="mx-auto my-3 block" />
+      <div class="fam">
+        <p set:html={BRIDE.lineage} />
+        <p class="who">{BRIDE.name} <small lang="en">{BRIDE.degree}</small></p>
+      </div>
+    </div>
+    <Divider plain />
+
+    <p class="para" data-reveal set:html={paras.after} />
+
+    <p class="text-center font-semibold mt-8 mb-4" data-reveal>{HOSTS_INTRO}</p>
+    <div class="grid gap-4 text-[14.5px] leading-[1.85]" data-reveal>
+      <div class="host">
+        <p class="lab">{HOSTS.groom.label}</p>
+        <p class="font-extrabold">{HOSTS.groom.names}</p>
+        <p><span set:html={HOSTS.groom.address} /><br />{HOSTS.groom.phoneLabel} <a class="text-main font-semibold underline decoration-gold-2 underline-offset-4" href={`tel:${PHONE.tel}`}>{PHONE.display}</a></p>
+        <p>{HOSTS.groom.siblings.map(([l, n], i) => <>{i > 0 && <br />}<span class="lab">{l}</span> {n}</>)}</p>
+        <p set:html={HOSTS.groom.family} />
+      </div>
+      <div class="host">
+        <p class="lab">{HOSTS.bride.label}</p>
+        <p class="font-extrabold">{HOSTS.bride.names}</p>
+        <p>{HOSTS.bride.address}</p>
+        <p>{HOSTS.bride.siblings.map(([l, n], i) => <>{i > 0 && <br />}<span class="lab">{l}</span> {n}</>)}</p>
+      </div>
+    </div>
+
+    <div class="text-center mt-6 text-[14.5px] leading-[1.85]" data-reveal>
+      {KIN.map((k) => (
+        <>
+          <p class="lab mt-3">{k.label}</p>
+          <p class={k.strong ? 'font-extrabold' : ''} set:html={k.html} />
+        </>
+      ))}
+    </div>
+
+    <div class="mt-9 text-center" data-reveal>
+      <h4 class="font-extrabold text-[16px] mb-3">{WELCOME_TITLE}</h4>
+      <dl class="welcome">
+        {WELCOME.map(([a, b]) => (
+          <div><dt>{a}</dt><dd>{b}</dd></div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</article>
+
+<style>
+  .tcard { max-width: 460px; margin: 0 auto; padding: 44px 24px 44px; border-radius: 4px; box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.45); }
+  .deity { font-size: 13px; font-weight: 600; line-height: 1.8; color: var(--c-accent); }
+  .deity span { display: inline-block; margin: 0 4px; white-space: nowrap; }
+  .kural { margin: 22px auto 0; max-width: 40ch; padding: 16px 12px; border-block: 1px solid rgb(214 177 98 / 0.55); }
+  .para { font-size: 15.5px; line-height: 2; text-align: center; margin-top: 10px; }
+  .para :global(b) { color: var(--c-main); }
+  .fam p { font-size: 14.5px; line-height: 1.85; }
+  .who { margin-top: 6px; font-size: 21px !important; font-weight: 800; color: var(--c-main); }
+  .who small { font-size: 14px; font-weight: 600; }
+  .host { padding: 16px 18px; background: rgb(255 253 246 / 0.8); box-shadow: inset 0 0 0 1px rgb(214 177 98 / 0.6); border-radius: 6px; }
+  .host p + p { margin-top: 6px; }
+  .lab { color: var(--c-accent); font-weight: 600; }
+  .welcome { display: grid; gap: 4px; font-size: 13px; line-height: 1.6; }
+  .welcome div { display: grid; grid-template-columns: minmax(0, 1.05fr) 14px minmax(0, 1fr); text-align: start; }
+  .welcome div::before { content: '–'; grid-column: 2; grid-row: 1; text-align: center; color: var(--color-gold-3); }
+  .welcome dt { grid-column: 1; grid-row: 1; }
+  .welcome dd { grid-column: 3; color: var(--c-main); font-weight: 600; }
+</style>

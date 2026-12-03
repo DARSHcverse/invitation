@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{TITLE}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+Tamil:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: traditional Tamil wedding card, formal and warm, printed-card finish
+   IDEA: the family's own printed card - grey floral border, gold foil frame, ivory trellis, enamel crest - opening like a real card
+   PICTURE: the cover crest (உ on enamel in a gold baroque frame) under a flower arch; inside, the couple in a gold arch
+   COLOUR and TYPE: taupe sprig border, gold foil, ivory; card red text with green headings; Noto Sans Tamil + Cormorant + Great Vibes
+   LAYOUT: full-screen cover that swings open, then one phone-width card page: Tamil page, English page, details */
+:root{color-scheme:light;--red:#ad1638;--green:#1d5a36;--acc:{{ACCENT}};--accD:{{ACCENTD}};--taupe:#8b827d;--taupeD:#6b625e;--ivory:#f8f3e7;--gold:#c9a44e;--goldL:#ecd48a;--ink:#3b2a24;--foil:linear-gradient(135deg,#8a6a22,#e9cf7d 25%,#fff3c1 40%,#c9a44e 58%,#8a6a22 80%,#e1c272)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--taupeD) url("{{SPRIG_T}}") 0 0/70px;color:var(--red);font:16px/1.85 "Noto Sans Tamil","Cormorant Garamond",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body.locked{overflow:hidden;height:100vh;height:100dvh}
+.script{font-family:"Great Vibes",cursive;font-weight:400;line-height:1.1}
+.en,.it,.small,.nm,.strong{font-family:"Cormorant Garamond",Georgia,serif}
+.g{color:var(--green)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="locked">
+
+<style>
+.stage{position:fixed;inset:0;z-index:50;perspective:1600px;transition:opacity .6s 1.3s}
+.cover{position:absolute;inset:0;transform-origin:left center;transition:transform 1.5s cubic-bezier(.55,.05,.25,1),box-shadow 1.5s;box-shadow:0 0 0 rgba(0,0,0,0);background:#d6d2d6}
+.b1{position:absolute;inset:0;padding:7px;background:linear-gradient(145deg,#e3dfe3,#c9c4c9)}
+.b2{height:100%;padding:3px;background:var(--foil);box-shadow:0 0 0 1px #8a6a22}
+.b3{height:100%;padding:22px;background:var(--taupe) url("{{SPRIG_T}}") 0 0/62px;box-shadow:inset 0 0 0 3px #f0e6cf,inset 0 0 0 5px var(--taupeD);position:relative}
+.b3::before{content:"";position:absolute;inset:8px;border:1px dotted var(--goldL);pointer-events:none}
+.b4{height:100%;padding:3px;background:var(--foil)}
+.panel{position:relative;height:100%;background:radial-gradient(120% 70% at 50% 45%,#fffdf6,#f3ecd9 70%,#e9dfc6) ;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px}
+.panel::before{content:"";position:absolute;inset:0;background:url("{{OGEE}}") 50% 0/40px 55px;opacity:.9}
+.panel>*{position:relative}
+.garland{position:absolute!important;left:-6%;width:112%;top:-1%;height:auto;max-height:30%}
+.medal{width:auto;height:min(36dvh,300px);margin-top:9dvh;filter:drop-shadow(0 6px 8px rgba(90,60,10,.35))}
+.platebox{position:relative;width:min(88%,340px);margin-top:2.5dvh;filter:drop-shadow(0 3px 4px rgba(90,60,10,.3))}
+.plate{display:block;width:100%}
+.ptxt{position:absolute;left:0;right:0;top:51.5%;transform:translateY(-50%);font:700 clamp(14px,4.4vw,20px)/1 "Cormorant Garamond",serif;color:#4a3409;letter-spacing:.04em;text-shadow:0 1px 0 rgba(255,243,193,.7)}
+.ptxt small{font-size:.72em}
+.cta{margin-top:1.6dvh;color:var(--taupeD);font:500 15px/1.4 "Cormorant Garamond",serif;font-style:italic}
+.cta b{display:block;font:600 14px "Noto Sans Tamil",sans-serif;font-style:normal;color:var(--green)}
+.to{margin:1.2dvh 0 0;color:var(--red);font:500 15px/1.5 "Noto Sans Tamil",sans-serif}
+.to span{display:inline-block;min-width:10em;border-bottom:1px dotted var(--red);color:var(--green);font-weight:600}
+.open{position:absolute;inset:0;z-index:5;border:0;background:none;cursor:pointer;width:100%}
+.open:focus-visible{outline:3px solid var(--gold);outline-offset:-10px}
+.tapdot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--gold);margin-right:6px;animation:blink 1.6s ease-in-out infinite;vertical-align:middle}
+@keyframes blink{50%{opacity:.25;transform:scale(.7)}}
+.s1 .cover{transform:rotateY(-118deg);box-shadow:-40px 0 60px rgba(0,0,0,.35)}
+.s1{opacity:0;pointer-events:none}
+.gone{display:none}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+</style>
+<div class="stage" id="stage">
+  <div class="cover">
+    <div class="b1"><div class="b2"><div class="b3"><div class="b4"><div class="panel">
+      {{GARLAND}}
+      {{FRAME}}
+      <div class="platebox">{{PLATE}}<div class="ptxt">DARSHAN <small>WEDS</small> VIHINI</div></div>
+      <p class="to" id="to" hidden>To &nbsp;திரு. திருமதி <span id="toname"></span></p>
+      <p class="cta"><b>{{COVERTA}}</b><span class="tapdot"></span>Tap to open · திறக்கத் தொடவும்</p>
+    </div></div></div></div></div>
+    <button class="open" id="open" aria-label="Open the invitation"></button>
+  </div>
+</div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<style>
+main{max-width:500px;margin:0 auto;padding:9px;background:var(--taupe) url("{{SPRIG_T}}") 0 0/62px;box-shadow:0 0 50px rgba(0,0,0,.35)}
+.sheet{background:var(--ivory) url("{{SPRIG_I}}") 0 0/70px;box-shadow:0 0 0 3px #f0e6cf,0 0 0 5px var(--gold);position:relative;overflow:hidden}
+.top{text-align:center;padding:30px 22px 10px;position:relative}
+.u{margin:0;font-weight:800;font-size:22px;line-height:1;color:var(--red)}
+.deity{margin:6px 0 14px;font-size:13px;font-weight:600;line-height:1.7}.deity span{white-space:nowrap;margin:0 3px}
+.vel{width:92px;height:92px;display:block;margin:0 auto 10px;filter:drop-shadow(0 3px 4px rgba(90,60,10,.3))}
+h1{margin:0;font-size:clamp(28px,8.6vw,38px);font-weight:800;color:var(--green);line-height:1.3}
+.sub{font-size:clamp(40px,12vw,54px);color:var(--green);margin:2px 0 0}
+.kural{margin:16px auto 0;max-width:46ch}
+.kural p{margin:0;font-weight:600;font-size:13px;line-height:1.8}
+.kural span{font-weight:400;color:var(--taupeD)}
+.kural .en{margin-top:8px;font-style:italic;font-weight:500;font-size:16px;color:var(--taupeD);line-height:1.4}
+.kural .en span{display:block;font-size:13px;margin-top:2px}
+.reveal{transition:opacity 1s,transform 1s}
+.js .reveal{opacity:0;transform:translateY(22px)}
+.js .reveal.in{opacity:1;transform:none}
+</style>
+<main><div class="sheet">
+<header class="top">
+  {{DEITY}}
+  {{VEL}}
+  <h1>{{TITLETA}}</h1>
+  <p class="sub script">{{TITLEEN}}</p>
+  {{KURAL}}
+</header>
+
+<style>
+.hero{text-align:center;padding:26px 22px 34px}
+.arch{width:min(80vw,330px);margin:0 auto;padding:6px;border-radius:999px 999px 6px 6px;background:var(--foil);box-shadow:0 14px 30px rgba(60,40,10,.25)}
+.arch div{border-radius:999px 999px 3px 3px;overflow:hidden;aspect-ratio:3/4.1;box-shadow:inset 0 0 0 2px rgba(255,243,193,.6)}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:{{FOCUS}};display:block;transform:scale(1.1);transition:transform 6s ease-out}
+.in .arch img{transform:none}
+.names{margin:18px 0 0;font-size:clamp(50px,15vw,68px);color:var(--green)}
+.names .amp{font-size:.6em;color:var(--gold)}
+.tnames{margin:2px 0 0;font-size:21px;font-weight:800;color:var(--red)}
+.hd{margin:10px 0 0;font-weight:600;color:var(--green)}
+.hd span{display:block;font:500 19px "Cormorant Garamond",serif;color:var(--ink)}
+.spray{position:absolute;width:118px;height:110px;pointer-events:none;opacity:.95}
+</style>
+<section class="hero reveal">
+  <div class="arch"><div><img src="photo.jpg" alt="Darshan and Vihini" width="900" height="1230"></div></div>
+  <h2 class="names script">Darshan <span class="amp">&amp;</span> Vihini</h2>
+  <p class="tnames">தர்ஷன் ♥ விகினி</p>
+  <p class="hd">{{DATETA}}<span>{{DATEEN}}</span></p>
+</section>
+
+<style>
+.count{position:relative;text-align:center;padding:26px 16px 30px;background:var(--taupe) url("{{SPRIG_T}}") 0 0/62px;box-shadow:inset 0 3px 0 var(--gold),inset 0 -3px 0 var(--gold);color:#fff8e6}
+.count h2{margin:0;font-size:17px;font-weight:600}
+.count p{margin:0 0 14px;font:italic 500 18px "Cormorant Garamond",serif}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:350px;margin:0 auto}
+.tile{background:var(--ivory);border-radius:4px;padding:9px 2px 6px;box-shadow:0 0 0 2px var(--goldL),0 4px 10px rgba(0,0,0,.25)}
+.tile b{display:block;font:700 clamp(26px,8vw,34px)/1 "Cormorant Garamond",serif;color:var(--acc);font-variant-numeric:tabular-nums lining-nums}
+.tile small{display:block;font-size:11.5px;line-height:1.3;color:var(--green);font-weight:600}
+.tile i{display:block;font:italic 500 13px/1.2 "Cormorant Garamond",serif;color:var(--taupeD)}
+</style>
+<section class="count">
+  <h2>{{COUNTTA}}</h2>
+  <p>{{COUNTEN}}</p>
+  <div class="tiles">
+    <div class="tile"><b id="d">--</b><small>நாட்கள்</small><i>days</i></div>
+    <div class="tile"><b id="h">--</b><small>மணி</small><i>hours</i></div>
+    <div class="tile"><b id="m">--</b><small>நிமிடம்</small><i>minutes</i></div>
+    <div class="tile"><b id="s">--</b><small>வினாடி</small><i>seconds</i></div>
+  </div>
+</section>
+
+<style>
+.ta{padding:30px 20px 24px;position:relative}
+.greet{margin:0 0 6px;font-weight:600}
+.para{margin:0 0 6px;font-size:15px;line-height:1.95;text-align:center}
+.para b{color:var(--green)}
+.div{display:block;width:100%;height:24px;color:var(--red);margin:12px 0}
+.fams{display:grid;gap:4px;text-align:center}
+.fam p{margin:0;font-size:14.5px;line-height:1.85}
+.fam .who{margin-top:4px;font-size:20px;font-weight:800;color:var(--green)}
+.fam .who small{font:600 13px "Cormorant Garamond",serif}
+.kal{color:var(--red);width:82px;margin:4px auto}
+.kal svg{width:100%;height:auto;display:block}
+.center{text-align:center}.em{font-weight:600;margin:18px 0 12px}
+.hosts{display:grid;gap:16px;font-size:14.5px;line-height:1.8}
+.hosts p{margin:0 0 6px}
+.hosts>div{padding:14px 16px;background:rgba(255,253,246,.75);box-shadow:inset 0 0 0 1px rgba(201,164,78,.55)}
+.lab{color:var(--red);font-weight:600}
+.hosts .g,.kin .g{font-weight:800}
+.hosts a{color:var(--green);font-weight:600}
+.kin{text-align:center;margin-top:20px;font-size:14.5px;line-height:1.8}
+.kin p{margin:0 0 8px}
+.kin .r{color:var(--red)}
+.welcome{margin-top:26px;text-align:center}
+.welcome h3{margin:0 0 10px;font-size:16px;font-weight:800}
+.welcome dl{margin:0;display:grid;gap:3px;font-size:12.5px;line-height:1.6}
+.welcome dl div{display:grid;grid-template-columns:minmax(0,1.05fr) 12px minmax(0,1fr);text-align:start}.welcome dd{color:var(--green);font-weight:600}
+.welcome dt::after{content:""}
+.welcome dd{margin:0;grid-column:3}
+.welcome dl div::before{content:"–";grid-column:2;grid-row:1;text-align:center}
+.welcome dt{grid-column:1;grid-row:1}
+</style>
+<section class="ta">
+  {{TAMIL}}
+  {{WELCOME}}
+</section>
+
+<style>
+.enp{position:relative;text-align:center;padding:34px 24px 96px;background:rgba(255,253,246,.6);box-shadow:inset 0 3px 0 var(--gold),inset 0 6px 0 #f0e6cf,inset 0 8px 0 var(--taupe)}
+.enp .deity.en{font:600 14px/1.5 "Noto Sans Tamil",sans-serif;font-family:inherit;margin:4px 0 10px}
+.enp .big{font-size:clamp(44px,13vw,58px);color:var(--green);margin:0 0 14px}
+.enp p{margin:0 0 4px;font-size:19px;line-height:1.45}
+.enp .strong{font-weight:700;font-size:20px}
+.enp .small{font-size:15px;color:var(--red);margin-bottom:12px}
+.enp .it{color:var(--red);margin:10px auto;max-width:32ch}
+.enp .it b{color:var(--green)}
+.enp .nm{color:var(--ink);font-size:17px}
+.enp .nm .script{font-size:40px;color:var(--green);margin:0 2px}
+.enp .nm small{font-size:13px;font-weight:600}
+.enp .spray{right:-10px;bottom:-8px}
+</style>
+<section class="enp reveal">
+  {{ENGLISH}}
+  {{SPRAY_R}}
+</section>
+
+<style>
+.cal{padding:34px 22px 6px;text-align:center}
+.cal h3{margin:0 0 10px;font:700 22px "Cormorant Garamond",serif;color:var(--green)}
+.cal h3 span{display:block;font:600 14px "Noto Sans Tamil",sans-serif;color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));max-width:330px;margin:0 auto;row-gap:3px;font:600 17px "Cormorant Garamond",serif;color:var(--ink);font-variant-numeric:tabular-nums lining-nums}
+.grid .wd{font-size:14px;color:var(--taupeD);font-style:italic;padding-bottom:6px;border-bottom:1px solid rgba(201,164,78,.6);margin-bottom:6px}
+.grid span{height:38px;display:grid;place-items:center;position:relative}
+.grid .on{color:#fff;z-index:0}
+.grid .on::before{content:"";position:absolute;width:36px;height:36px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 2px var(--ivory),0 0 0 3.5px var(--gold);z-index:-1}
+.det{padding:22px 22px 0}
+.row{display:grid;grid-template-columns:4.8em minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid rgba(201,164,78,.6)}
+.row:last-child{border-bottom:1px solid rgba(201,164,78,.6)}
+.row dt{font-weight:600;color:var(--red);font-size:14.5px;line-height:1.4}
+.row dt small{display:block;font:italic 500 15px "Cormorant Garamond",serif;color:var(--taupeD)}
+.row dd{margin:0;font:500 17px/1.45 "Cormorant Garamond",serif;color:var(--ink)}
+.row dd b{display:block;font-weight:700;font-size:19px;color:var(--green)}
+.btns{display:grid;gap:12px;padding:24px 22px 6px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:4px;text-decoration:none;font:700 17px "Cormorant Garamond",serif;letter-spacing:.02em}
+.btn small{font:600 13px "Noto Sans Tamil",sans-serif}
+.btn.p{background:var(--acc);color:#fff6dc;box-shadow:inset 0 0 0 2px var(--goldL),inset 0 0 0 4px var(--acc),inset 0 0 0 5px var(--goldL)}
+.btn.s{color:var(--green);background:rgba(255,253,246,.8);box-shadow:inset 0 0 0 1.5px var(--gold)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn svg{width:18px;height:18px;flex:none}
+</style>
+<section class="cal reveal">
+  <h3>February 2027<span>பெப்ரவரி 2027</span></h3>
+  <div class="grid" id="grid"></div>
+</section>
+<section class="det reveal"><dl>{{ROWS}}</dl></section>
+<div class="btns reveal">
+  <a class="btn p" href="{{MAP}}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Google Maps <small>· வழி</small></a>
+  <a class="btn s" href="{{GCAL}}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Add to calendar <small>· நாட்காட்டி</small></a>
+  <a class="btn s" href="tel:+94773521879"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Call 077 3521879</a>
+</div>
+
+<style>
+.end{position:relative;text-align:center;padding:34px 22px 110px}
+.lamp{width:74px;height:auto;display:block;margin:0 auto 8px;filter:drop-shadow(0 4px 6px rgba(90,60,10,.3))}
+.end .t{margin:0;font-weight:800;color:var(--green);font-size:17px}
+.end .e{margin:6px auto 0;font:italic 500 18px/1.4 "Cormorant Garamond",serif;color:var(--red);max-width:28ch}
+.end .e b{display:block;font-style:normal;font-weight:700;color:var(--green)}
+.end .spray{left:-10px;bottom:-8px}
+</style>
+<section class="end reveal">
+  {{LAMP}}
+  <p class="t">நன்றி</p>
+  <p class="e">With best compliments from <b>Family Members - Relatives &amp; Friends</b></p>
+  {{SPRAY_L}}
+</section>
+</div></main>
+
+<script>
+{
+const el=id=>document.getElementById(id);
+const T=new Date("{{ISO}}").getTime();
+const pad=n=>String(n).padStart(2,"0");
+const tick=()=>{const x=Math.max(0,T-Date.now())/1000;el("d").textContent=Math.floor(x/86400);el("h").textContent=pad(Math.floor(x%86400/3600));el("m").textContent=pad(Math.floor(x%3600/60));el("s").textContent=pad(Math.floor(x%60));};
+tick();setInterval(tick,1000);
+
+const day={{DAYNUM}};
+el("grid").innerHTML=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(w=>`<span class="wd">${w}</span>`).join("")+"<span></span>"+Array.from({length:28},(_,i)=>`<span class="${i+1===day?"on":""}">${i+1}</span>`).join("");
+
+let guest="";
+try{guest=decodeURIComponent(location.hash.slice(1)).replace(/[-_]+/g," ").trim().slice(0,40)}catch(e){}
+if(guest){el("toname").textContent=guest;el("to").hidden=false}
+
+document.documentElement.classList.add("js");
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.1});
+
+const fx=el("fx"),ctx=fx.getContext("2d");
+const COLS={{FXCOLS}};
+let parts=[];
+const burst=()=>{
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const r=devicePixelRatio||1;fx.width=innerWidth*r;fx.height=innerHeight*r;ctx.setTransform(r,0,0,r,0,0);
+  for(let i=0;i<80;i++)parts.push({x:Math.random()*innerWidth,y:-20-Math.random()*innerHeight*.9,vy:1+Math.random()*1.7,vx:-.5+Math.random(),r:Math.random()*6.28,vr:-.05+Math.random()*.1,s:4+Math.random()*7,c:COLS[i%COLS.length],w:Math.random()*6.28});
+  requestAnimationFrame(loop);
+};
+const loop=()=>{
+  ctx.clearRect(0,0,innerWidth,innerHeight);
+  parts=parts.filter(p=>p.y<innerHeight+30);
+  for(const p of parts){p.w+=.04;p.x+=p.vx+Math.sin(p.w)*.6;p.y+=p.vy;p.r+=p.vr;
+    ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.scale(1,.55+.45*Math.sin(p.w*2));ctx.fillStyle=p.c;ctx.globalAlpha=.92;
+    ctx.beginPath();ctx.ellipse(0,0,p.s,p.s*.55,0,0,6.283);ctx.fill();ctx.restore();}
+  if(parts.length)requestAnimationFrame(loop);else ctx.clearRect(0,0,innerWidth,innerHeight);
+};
+
+const stage=el("stage");
+el("open").addEventListener("click",()=>{
+  if(stage.classList.contains("s1"))return;
+  stage.classList.add("s1");document.body.classList.remove("locked");scrollTo(0,0);
+  setTimeout(()=>{document.querySelectorAll(".reveal").forEach(r=>io.observe(r));burst()},600);
+  setTimeout(()=>stage.classList.add("gone"),2100);
+});
+}
+</script>
+</body>
+</html>

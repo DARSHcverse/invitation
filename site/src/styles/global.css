@@ -1,0 +1,171 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/cormorant/wght.css';
+@import '@fontsource-variable/cormorant/wght-italic.css';
+@import '@fontsource/pinyon-script/latin-400.css';
+
+/* ---------- Design tokens ---------- */
+@theme {
+  --font-serif: 'Cormorant Variable', 'Cormorant Garamond', Georgia, serif;
+  --font-script: 'Pinyon Script', cursive;
+  --font-tamil: 'Noto Serif Tamil Variable', 'Noto Serif Tamil', 'Latha', serif;
+
+  --color-ivory: #fbf6ea;
+  --color-paper: #f6eedb;
+  --color-ink: #2e2118;
+  --color-gold-1: #f7e6b0;
+  --color-gold-2: #d6b162;
+  --color-gold-3: #8f6a26;
+
+  /* Theme colours come from [data-theme] below, so utilities like bg-main switch per invite. */
+  --color-main: var(--c-main);
+  --color-deep: var(--c-deep);
+  --color-accent: var(--c-accent);
+
+  --ease-silk: cubic-bezier(0.65, 0, 0.25, 1);
+}
+
+[data-theme='red'] {
+  --c-main: #7a1020;
+  --c-deep: #24040a;
+  --c-accent: #a3122f;
+}
+[data-theme='green'] {
+  --c-main: #0f4a34;
+  --c-deep: #03170e;
+  --c-accent: #1d6a43;
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    background: var(--c-deep);
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
+  }
+  body {
+    @apply font-serif text-ink antialiased;
+    font-size: 19px;
+    line-height: 1.55;
+  }
+  :lang(ta) {
+    font-family: var(--font-tamil);
+  }
+  /* English runs inside Tamil pages keep the Latin face */
+  :lang(en) {
+    font-family: var(--font-serif);
+  }
+  html.locked,
+  html.locked body {
+    overflow: hidden;
+    height: 100%;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-gold-2);
+    outline-offset: 3px;
+  }
+}
+
+/* ---------- Signature materials ---------- */
+@layer components {
+  /* Real gold leaf photograph clipped into type. --gold-leaf is set in the layout. */
+  .gold-leaf {
+    background-image:
+      linear-gradient(115deg, rgb(255 246 214 / 0.0) 30%, rgb(255 246 214 / 0.55) 48%, rgb(255 246 214 / 0) 62%),
+      var(--gold-leaf);
+    background-size: 250% 100%, 420px auto;
+    background-position: 120% 0, center;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+  .gold-leaf-bg {
+    background: var(--gold-leaf) center / 360px auto;
+  }
+  .paper {
+    background-color: var(--color-ivory);
+    background-image:
+      radial-gradient(120% 80% at 50% 0%, rgb(255 255 255 / 0.7), transparent 60%),
+      radial-gradient(rgb(143 106 38 / 0.07) 1px, transparent 1.3px);
+    background-size: auto, 14px 14px;
+  }
+  /* Double gold rule frame used on cards */
+  .gold-frame {
+    position: relative;
+  }
+  .gold-frame::before,
+  .gold-frame::after {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    border: 1px solid rgb(214 177 98 / 0.85);
+  }
+  .gold-frame::before {
+    inset: 10px;
+  }
+  .gold-frame::after {
+    inset: 15px;
+    border-color: rgb(214 177 98 / 0.45);
+  }
+  .eyebrow {
+    @apply text-[13px] font-semibold tracking-[0.32em] uppercase;
+  }
+  .btn {
+    @apply inline-flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-full px-6 text-[18px] font-semibold tracking-wide;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:active {
+    transform: translateY(3px);
+  }
+  /* Raised buttons: a gold base edge under the face; pressing sinks onto it. */
+  .btn-primary {
+    @apply bg-main text-gold-1;
+    background-image: linear-gradient(rgb(255 255 255 / 0.14), rgb(0 0 0 / 0.12));
+    box-shadow:
+      inset 0 0 0 1.5px var(--color-gold-2),
+      inset 0 1px 0 2px rgb(255 240 200 / 0.18),
+      0 4px 0 var(--color-gold-3),
+      0 14px 22px -10px rgb(0 0 0 / 0.55);
+  }
+  .btn-primary:active {
+    box-shadow: inset 0 0 0 1.5px var(--color-gold-2), 0 1px 0 var(--color-gold-3), 0 6px 12px -8px rgb(0 0 0 / 0.5);
+  }
+  .btn-ghost {
+    @apply text-main;
+    background: linear-gradient(#fffdf6, #f3e9d2);
+    box-shadow: inset 0 0 0 1.5px var(--color-gold-2), 0 3px 0 rgb(143 106 38 / 0.55), 0 10px 16px -10px rgb(0 0 0 / 0.35);
+  }
+  .btn-ghost:active {
+    box-shadow: inset 0 0 0 1.5px var(--color-gold-2), 0 1px 0 rgb(143 106 38 / 0.55);
+  }
+  .ornament {
+    @apply flex items-center justify-center gap-3 text-gold-2;
+  }
+  .ornament::before,
+  .ornament::after {
+    content: '';
+    @apply h-px w-16 bg-gradient-to-r from-transparent to-gold-2;
+  }
+  .ornament::after {
+    @apply bg-gradient-to-l;
+  }
+}
+
+/* JS-enhanced reveal; content stays visible without JS. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

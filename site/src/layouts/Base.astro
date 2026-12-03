@@ -1,0 +1,46 @@
+---
+import '../styles/global.css';
+import type { Invite } from '../content/invites';
+import { textureUrls } from '../lib/images';
+
+interface Props {
+  invite?: Invite;
+  title: string;
+  description: string;
+  lang?: string;
+  theme?: 'red' | 'green';
+  ogImage?: string;
+}
+const { title, description, lang = 'en', theme = 'red', ogImage } = Astro.props;
+const tex = await textureUrls(theme);
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const og = ogImage ? new URL(ogImage, Astro.site).href : undefined;
+const themeColor = theme === 'red' ? '#24040a' : '#03170e';
+---
+<!doctype html>
+<html lang={lang} data-theme={theme} style={`--gold-leaf:url(${tex.goldLeaf});--silk:url(${tex.silk});--bokeh:url(${tex.bokeh})`}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content={themeColor} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {og && <meta property="og:image" content={og} />}
+    {og && <meta property="og:image:width" content="1200" />}
+    {og && <meta property="og:image:height" content="630" />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- Progressive enhancement flag, set before first paint to avoid a flash. -->
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <slot name="head" />
+  </head>
+  <body class="bg-deep">
+    <slot />
+  </body>
+</html>

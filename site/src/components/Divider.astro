@@ -1,0 +1,9 @@
+---
+import { Icon } from 'astro-icon/components';
+/** plain: gold rule with a small gold diamond (Tamil pages use only Darshan's emblems as symbols). */
+interface Props { plain?: boolean }
+const { plain = false } = Astro.props;
+---
+<div class="ornament my-6 text-accent" aria-hidden="true">
+  {plain ? <span class="block size-2 rotate-45 bg-gold-2 shadow-[0_1px_0_var(--color-gold-3)]"></span> : <Icon name="ph:sparkle" class="size-4" />}
+</div>

@@ -1,0 +1,53 @@
+---
+import { Icon } from 'astro-icon/components';
+import type { Invite } from '../content/invites';
+interface Props { invite: Invite }
+const { invite } = Astro.props;
+const ta = invite.lang === 'ta';
+// February 2027, Monday-first. Computed at build time.
+const first = new Date(Date.UTC(2027, 1, 1)).getUTCDay(); // 0 = Sun
+const lead = (first + 6) % 7;
+const days = 28;
+const cells: (number | null)[] = [...Array(lead).fill(null), ...Array.from({ length: days }, (_, i) => i + 1)];
+const wd = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const target = invite.event.dayNumber;
+---
+<section class="paper px-6 pt-16 pb-6 text-center" aria-labelledby="cal-title">
+  <div data-reveal>
+    <h2 id="cal-title" class="font-script text-main text-[46px] leading-none" lang="en">February</h2>
+    <p class="eyebrow text-gold-3 mt-1" lang="en">2027</p>
+    {ta && <p class="text-accent text-[14px] font-semibold mt-1" lang="ta">பெப்ரவரி 2027</p>}
+    <div class="grid grid-cols-7 max-w-[340px] mx-auto mt-6 gap-y-1 text-[18px] font-semibold tabular-nums" lang="en">
+      {wd.map((w) => <span class="text-[13px] italic font-medium text-gold-3 pb-2 mb-1 border-b border-gold-2/50">{w}</span>)}
+      {cells.map((c) =>
+        c === target ? (
+          <span class="day-on" aria-label={`${c} February, ${invite.kind} day`}>
+            <Icon name="ph:heart-fill" class="day-heart" aria-hidden="true" />
+            <span class="relative">{c}</span>
+          </span>
+        ) : (
+          <span class="h-11 grid place-items-center text-ink/80">{c ?? ''}</span>
+        )
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .day-on {
+    position: relative;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    color: var(--color-gold-1);
+  }
+  .day-heart {
+    position: absolute;
+    width: 46px;
+    height: 46px;
+    color: var(--c-main);
+    filter: drop-shadow(0 4px 8px rgb(0 0 0 / 0.25));
+    animation: beat 1.6s ease-in-out infinite;
+  }
+  @keyframes beat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.12); } 30% { transform: scale(1); } 45% { transform: scale(1.08); } }
+</style>

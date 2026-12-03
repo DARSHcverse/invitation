@@ -1,0 +1,78 @@
+---
+import { Icon } from 'astro-icon/components';
+import type { Invite } from '../content/invites';
+import { DEITY_EN } from '../content/english';
+interface Props { invite: Invite; withDeity?: boolean }
+const { invite, withDeity = false } = Astro.props;
+const wedding = invite.kind === 'wedding';
+const e = invite.event;
+---
+<article class="card paper gold-frame" lang="en" data-reveal data-tilt>
+  {withDeity && <p class="text-[14px] font-semibold text-accent leading-relaxed mb-3" set:html={DEITY_EN.join('<br>')} />}
+  {withDeity && <h3 class="font-script text-main text-[clamp(44px,12.5vw,56px)] leading-none mb-5">{wedding ? 'Wedding Invitation' : 'Wedding Reception'}</h3>}
+
+  {wedding && withDeity ? (
+    <>
+      <p class="fam">Mr. &amp; Mrs. M. Subramaniyam</p>
+      <p class="place">(Thalduwa, Avissawella)</p>
+      <p class="lead">solicit your esteemed presence with family and friends on the occasion of the marriage of their son</p>
+    </>
+  ) : (
+    <>
+      <p class="fam">Mr. &amp; Mrs. M. Subramaniyam</p>
+      <p class="place">Thalduwa, Avissawella</p>
+      <p class="and">and</p>
+      <p class="fam">Mr. &amp; Mrs. Susiri Gurusinghe</p>
+      <p class="place">Watford, London, United Kingdom</p>
+      <p class="lead">
+        {withDeity
+          ? 'request the pleasure of your company with family and friends at the wedding reception of their children'
+          : wedding
+            ? 'request the honour of your presence with family and friends on the occasion of the marriage of their children'
+            : 'request the pleasure of your company for an evening of dinner and celebration at the wedding reception of their children'}
+      </p>
+    </>
+  )}
+
+  <p class="person"><span class="hon">Selvan</span> <span class="font-script nm">S. Darshan</span><span class="deg">B.I.T. (Dist.) (Aus)</span></p>
+  <p class="and">with</p>
+  <p class="person"><span class="hon">Selvi</span> <span class="font-script nm">S. Vihini</span><span class="deg">B.C.S. (Dist.) (UK)</span></p>
+
+  {wedding && withDeity && (
+    <>
+      <p class="lead !mt-3 !mb-0">D/o Mr. &amp; Mrs. Susiri Gurusinghe</p>
+      <p class="place">(Watford, London, United Kingdom)</p>
+    </>
+  )}
+
+  {withDeity && (
+    <p class="lead">
+      {wedding ? (
+        <>on Wednesday, the 10th February 2027, between 10.00 a.m. and 12.50 p.m., Mesha Lagnam Abhijeet Muhurtham at <b class="text-main">Mukkulathur Cultural Hall,</b> No. 90, Temple Street, Modara, Colombo - 15, thereafter please join us for lunch</>
+      ) : (
+        <>on Saturday, the 13th February 2027, from 6.30 p.m. to 11.00 p.m. at <b class="text-main">The Kingsbury, Colombo,</b> 48 Janadhipathi Mawatha, Colombo 00100. Dinner will be served.</>
+      )}
+    </p>
+  )}
+
+  {!withDeity && (
+    <>
+      <div class="ornament my-6" aria-hidden="true"><Icon name="ph:heart-fill" class="size-3" /></div>
+      <p class="text-main font-bold text-[20px]">{e.weekday}, {e.date}</p>
+      <p class="text-[18px]">{e.time}</p>
+      <p class="text-[18px] italic text-gold-3">{e.venue}</p>
+    </>
+  )}
+</article>
+
+<style>
+  .card { margin: 0 auto; max-width: 440px; padding: 48px 30px 44px; text-align: center; box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.45); border-radius: 4px; }
+  .fam { font-weight: 700; font-size: 21px; color: var(--c-main); }
+  .place { font-style: italic; font-size: 17px; color: var(--color-gold-3); margin-bottom: 2px; }
+  .and { font-style: italic; color: var(--color-gold-3); margin: 8px 0; }
+  .lead { font-style: italic; font-size: 19px; margin: 18px auto; max-width: 30ch; }
+  .person { font-size: 18px; }
+  .hon { font-style: italic; color: var(--color-gold-3); }
+  .nm { font-size: 42px; line-height: 1.2; color: var(--c-main); }
+  .deg { display: block; font-size: 15px; font-style: italic; color: var(--color-gold-3); }
+</style>

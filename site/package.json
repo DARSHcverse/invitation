@@ -1,0 +1,38 @@
+{
+  "name": "darshan-vihini-invitations",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "verify": "node scripts/verify.mjs",
+    "qa:shots": "node scripts/shoot.mjs http://localhost:4321 qa-shots",
+    "qa:edge": "node scripts/qa-edge.mjs",
+    "og": "node scripts/make-og.mjs",
+    "petals": "node scripts/cut-petals.mjs",
+    "qa:perf": "node scripts/qa-perf.mjs",
+    "emblems": "node scripts/cut-emblems.mjs ../_source/emblems-original.png",
+    "qa:music": "node scripts/qa-music.mjs",
+    "qa:intro": "node scripts/qa-intro.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/cormorant": "^5.3.0",
+    "@fontsource-variable/noto-serif-tamil": "^5.3.0",
+    "@fontsource/pinyon-script": "^5.3.0",
+    "@iconify-json/ph": "^1.2.2",
+    "astro": "^7.4.14",
+    "astro-icon": "^1.2.0",
+    "gsap": "^3.15.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@tailwindcss/vite": "^4.3.5",
+    "playwright-core": "^1.65.2",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3"
+  }
+}

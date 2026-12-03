@@ -1,0 +1,69 @@
+---
+import { Icon } from 'astro-icon/components';
+import { googleCalendarUrl, PHONE, type Invite } from '../content/invites';
+interface Props { invite: Invite }
+const { invite } = Astro.props;
+const e = invite.event;
+const ta = invite.lang === 'ta';
+const rows = [
+  { icon: 'ph:calendar-heart', en: 'Date', t: 'நாள்', main: e.weekday, sub: ta && e.ta ? e.ta.weekdayDate : e.date },
+  { icon: 'ph:clock', en: 'Time', t: 'நேரம்', main: e.time, sub: e.timeNote },
+  { icon: invite.kind === 'wedding' ? 'ph:map-pin-line' : 'ph:champagne', en: 'Venue', t: 'இடம்', main: e.venue, sub: e.address, subTa: e.ta?.venue },
+];
+---
+<section id="details" class="paper px-6 pt-10 pb-4" aria-labelledby="details-title">
+  <h2 id="details-title" class="sr-only">Event details</h2>
+  <dl class="max-w-[420px] mx-auto" data-reveal>
+    {rows.map((r) => (
+      <div class="flex gap-4 py-5 border-t border-gold-2/45 last:border-b">
+        <dt class="shrink-0 text-center w-[64px]">
+          <span class="icon-coin"><Icon name={r.icon} class="size-6" aria-hidden="true" /></span>
+          <span class="block mt-1.5 text-[14px] italic text-gold-3" lang="en">{r.en}</span>
+          {ta && <span class="block text-[12px] font-semibold text-accent" lang="ta">{r.t}</span>}
+        </dt>
+        <dd class="min-w-0 pt-1">
+          <b class="block text-main text-[21px] leading-snug font-bold" lang="en">{r.main}</b>
+          <span class="block text-[18px] leading-snug" lang="en">{r.sub}</span>
+          {r.subTa && <span class="block text-[14px] mt-1 text-ink/80" lang="ta">{r.subTa}</span>}
+        </dd>
+      </div>
+    ))}
+  </dl>
+
+  <div class="grid gap-3 max-w-[420px] mx-auto pt-8" data-reveal>
+    <a class="btn btn-primary" href={e.mapUrl} target="_blank" rel="noopener">
+      <Icon name="ph:navigation-arrow" class="size-5" aria-hidden="true" />
+      <span lang="en">Get directions</span>{ta && <small class="text-[13px] opacity-85" lang="ta">· வழி</small>}
+    </a>
+    <div class="grid grid-cols-2 gap-3">
+      <a class="btn btn-ghost !text-[16px] !px-3" href={googleCalendarUrl(e)} target="_blank" rel="noopener">
+        <Icon name="ph:google-logo" class="size-5" aria-hidden="true" /><span lang="en">Google Cal</span>
+      </a>
+      <a class="btn btn-ghost !text-[16px] !px-3" href={`/ics/${invite.id}.ics`} download={`darshan-vihini-${invite.id}.ics`}>
+        <Icon name="ph:apple-logo" class="size-5" aria-hidden="true" /><span lang="en">Apple Cal</span>
+      </a>
+    </div>
+    {ta && (
+      <a class="btn btn-ghost" href={`tel:${PHONE.tel}`}>
+        <Icon name="ph:phone" class="size-5" aria-hidden="true" /><span lang="en">Call {PHONE.display}</span>
+      </a>
+    )}
+    <button class="btn btn-ghost" type="button" data-share data-share-title={invite.pageTitle}>
+      <Icon name="ph:share-network" class="size-5" aria-hidden="true" />
+      <span lang="en" data-share-label>Share this invitation</span>
+    </button>
+  </div>
+</section>
+
+<style>
+  .icon-coin {
+    display: inline-grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    color: var(--color-gold-1);
+    background: var(--c-main);
+    box-shadow: 0 0 0 2px var(--color-ivory), 0 0 0 3.5px var(--color-gold-2), 0 8px 16px -8px rgb(0 0 0 / 0.5);
+  }
+</style>

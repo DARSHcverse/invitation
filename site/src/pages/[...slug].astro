@@ -1,0 +1,11 @@
+---
+import Invitation from '../components/Invitation.astro';
+import { invites, type Invite } from '../content/invites';
+
+export function getStaticPaths() {
+  return invites.map((invite) => ({ params: { slug: invite.slug }, props: { invite } }));
+}
+interface Props { invite: Invite }
+const { invite } = Astro.props;
+---
+<Invitation invite={invite} />

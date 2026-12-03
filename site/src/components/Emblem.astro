@@ -1,0 +1,71 @@
+---
+/**
+ * Darshan's sacred emblems (Tamil pages only), cut from his artwork by
+ * scripts/cut-emblems.mjs. The artwork is used as a mask and filled with the
+ * gold-leaf photo; stacked offset copies give a raised (gold) or stamped
+ * (engraved) 3D look without CSS filters, so it stays cheap to animate.
+ */
+import { getImage } from 'astro:assets';
+import ganesha from '../assets/emblems/ganesha.png';
+import velPeacock from '../assets/emblems/vel-peacock.png';
+
+interface Props {
+  name: 'ganesha' | 'vel';
+  size?: string;
+  tone?: 'gold' | 'deep' | 'engraved' | 'light';
+  shine?: boolean;
+  class?: string;
+}
+const { name, size = '96px', tone = 'gold', shine = true, class: cls = '' } = Astro.props;
+const img = await getImage({ src: name === 'ganesha' ? ganesha : velPeacock, width: 480, format: 'webp', quality: 90 });
+---
+<span class:list={['emblem', `tone-${tone}`, cls]} style={`--m:url(${img.src});--s:${size}`} aria-hidden="true">
+  <span class="e-back"></span>
+  <span class="e-edge"></span>
+  <span class="e-face">{shine && <span class="e-shine"></span>}</span>
+</span>
+
+<style>
+  .emblem { position: relative; display: inline-block; width: var(--s); height: var(--s); flex: none; vertical-align: middle; }
+  .emblem > span {
+    position: absolute;
+    inset: 0;
+    -webkit-mask: var(--m) center / contain no-repeat;
+    mask: var(--m) center / contain no-repeat;
+  }
+  /* Raised gold: dark drop below-right, bright rim above-left, gold leaf on top. */
+  .e-back { background: #2b1a03; opacity: 0.55; transform: translate(1.2px, 2.6px); }
+  .e-edge { background: #fff4cf; opacity: 0.9; transform: translate(-0.7px, -0.7px); }
+  .e-face {
+    overflow: hidden;
+    background:
+      linear-gradient(160deg, rgb(255 244 205 / 0.25), rgb(110 64 0 / 0.28)),
+      var(--gold-leaf) center / calc(var(--s) * 2.2) auto;
+  }
+  /* Deep: richer, darker gold for ivory paper, where plain leaf looks pale. */
+  .tone-deep .e-face {
+    background:
+      linear-gradient(160deg, rgb(255 236 180 / 0.1), rgb(92 52 0 / 0.5)),
+      var(--gold-leaf) center / calc(var(--s) * 2.2) auto;
+  }
+  .tone-deep .e-back { opacity: 0.4; transform: translate(1px, 2px); }
+  /* Light: for dark backgrounds, brighter leaf. */
+  .tone-light .e-face { background: linear-gradient(160deg, rgb(255 246 214 / 0.35), transparent), var(--gold-leaf) center / calc(var(--s) * 2.2) auto; }
+  .tone-light .e-back { background: #000; opacity: 0.6; transform: translate(0, 3px); }
+  /* Engraved: pressed into the gold wax seal (dark face, light lip below). */
+  .tone-engraved .e-face { background: linear-gradient(#4a2f05, #2e1c02); }
+  .tone-engraved .e-back { background: #fff4d2; opacity: 0.95; transform: translate(0, 1.4px); }
+  .tone-engraved .e-edge { background: #000; opacity: 0.35; transform: translate(0, -1px); }
+
+  .e-shine {
+    position: absolute;
+    inset: -10% -80%;
+    background: linear-gradient(105deg, transparent 42%, rgb(255 251 230 / 0.9) 50%, transparent 58%);
+    transform: translateX(-60%);
+    animation: e-shine 6s cubic-bezier(0.45, 0, 0.2, 1) infinite 1.2s;
+  }
+  @keyframes e-shine {
+    0% { transform: translateX(-60%); }
+    30%, 100% { transform: translateX(60%); }
+  }
+</style>

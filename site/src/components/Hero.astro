@@ -1,0 +1,93 @@
+---
+import { Picture } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import type { Invite } from '../content/invites';
+import { COUPLE_TA } from '../content/tamil';
+import { couplePhotos } from '../lib/images';
+import Emblem from './Emblem.astro';
+import DatePlaque from './DatePlaque.astro';
+
+interface Props { invite: Invite }
+const { invite } = Astro.props;
+const ta = invite.lang === 'ta';
+---
+<section class="hero" aria-label="Darshan and Vihini">
+  <div class="hero-photo">
+    <div class="hero-media" data-hero-media data-parallax>
+      <Picture
+        src={couplePhotos[invite.photo]}
+        alt="Darshan and Vihini"
+        widths={[480, 720, 900]}
+        sizes="(min-width: 520px) 520px, 100vw"
+        formats={['avif', 'webp']}
+        loading="eager"
+        fetchpriority="high"
+        style={`object-position:${invite.photoFocus}`}
+      />
+    </div>
+    <div class="hero-shade" aria-hidden="true"></div>
+    <p class="hero-dear" data-guest-dear hidden></p>
+  </div>
+
+  <div class="hero-copy">
+    <p class="text-gold-1/85 italic text-[17px] max-w-[32ch] mx-auto leading-snug" lang="en" data-hero-line>{invite.heroKicker}</p>
+    <h2 class="hero-names font-script gold-leaf" lang="en" data-hero-names>
+      Darshan <span class="amp">&amp;</span> Vihini
+    </h2>
+    {ta && <p class="text-gold-1 text-[18px] font-bold -mt-1" lang="ta" data-hero-line>{COUPLE_TA}</p>}
+    {ta ? (
+      <div class="ornament my-1" aria-hidden="true" data-hero-line><Emblem name="vel" tone="light" size="40px" /></div>
+    ) : (
+      <div class="ornament my-2" aria-hidden="true" data-hero-line><Icon name="ph:heart-fill" class="size-3.5" /></div>
+    )}
+    <div data-hero-line><DatePlaque invite={invite} /></div>
+    <p class="text-gold-1/85 italic text-[18px] mt-3" lang="en" data-hero-line>{invite.heroPlace}</p>
+    <a href="#invitation" class="scroll-cue" aria-label="Scroll to the invitation">
+      <Icon name="ph:caret-down" class="size-6" />
+    </a>
+  </div>
+</section>
+
+<style>
+  .hero { position: relative; background: var(--c-deep); overflow: hidden; }
+  .hero-photo { position: relative; height: 52svh; min-height: 360px; overflow: hidden; isolation: isolate; }
+  .hero-media { position: absolute; inset: 0; z-index: -2; will-change: transform; transform-origin: 50% 70%; }
+  .hero-media :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .hero-shade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(to bottom, rgb(0 0 0 / 0.45), transparent 20%),
+      linear-gradient(to top, var(--c-deep) 0%, color-mix(in srgb, var(--c-deep) 60%, transparent) 9%, transparent 22%);
+  }
+  .hero-dear {
+    position: absolute;
+    top: max(18px, env(safe-area-inset-top));
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: var(--color-gold-1);
+    font-style: italic;
+    font-size: 20px;
+    text-shadow: 0 1px 8px rgb(0 0 0 / 0.6);
+  }
+  .hero-copy { position: relative; margin-top: -40px; padding: 0 22px max(22px, env(safe-area-inset-bottom)); text-align: center; }
+  .hero-names {
+    font-size: clamp(42px, 12.4vw, 64px);
+    line-height: 1.15;
+    padding: 0.1em 0.12em 0.14em;
+    white-space: nowrap;
+  }
+  .amp { font-size: 0.6em; }
+  .scroll-cue {
+    display: inline-grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-top: 8px;
+    color: var(--color-gold-2);
+    animation: cue 2.2s ease-in-out infinite;
+  }
+  @keyframes cue { 50% { transform: translateY(6px); opacity: 0.6; } }
+</style>
