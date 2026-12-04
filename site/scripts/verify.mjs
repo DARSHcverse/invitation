@@ -2,6 +2,7 @@
 // word the same as the original printed-card transcription (_source/gen_tamil.py),
 // that the event facts are on every page, and that the English pages carry no
 // deity lines or astrology wording. Run after `npm run build`.
+import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 
 const SRC = '../_source/gen_tamil.py';
@@ -69,11 +70,18 @@ for (const [k, html] of Object.entries(raw)) {
   }
 }
 
-// Background music only on the Tamil wedding page.
+// Background music on every page, each with its own file (Darshan, Dec 2026); the file must exist.
+const MUSIC = {
+  wedding: '/audio/a-thousand-years.m4a',
+  reception: '/audio/a-thousand-years.m4a',
+  'tamil-wedding': '/audio/tamil-wedding.m4a',
+  'tamil-reception': '/audio/tamil-reception.m4a',
+};
 for (const [k, html] of Object.entries(raw)) {
   checked++;
-  const has = html.includes('data-music-src=');
-  if (has !== (k === 'tamil-wedding')) { fail++; console.log(`${has ? 'UNEXPECTED' : 'MISSING'} music on ${k}`); }
+  const src = html.match(/data-music-src="([^"]+)"/)?.[1];
+  if (src !== MUSIC[k]) { fail++; console.log(`music on ${k}: expected ${MUSIC[k]}, got ${src ?? 'none'}`); }
+  else if (!existsSync(new URL(`../dist${src}`, import.meta.url))) { fail++; console.log(`music file missing: ${src}`); }
 }
 
 const FACTS = {

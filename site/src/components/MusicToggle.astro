@@ -1,10 +1,11 @@
 ---
 /** Floating music button; the audio itself is handled by src/scripts/music.ts. Rendered only when the invite has `music`. */
 import { Icon } from 'astro-icon/components';
-interface Props { src: string }
-const { src } = Astro.props;
+import type { Music } from '../content/invites';
+interface Props { music: Music }
+const { music } = Astro.props;
 ---
-<button id="music-toggle" class="music-btn" type="button" data-music-src={src} aria-pressed="true" aria-label="Pause music" hidden>
+<button id="music-toggle" class="music-btn" type="button" data-music-src={music.src} data-music-plays={music.plays} data-music-volume={music.volume} aria-pressed="true" aria-label="Pause music" hidden>
   <span class="ico on"><Icon name="ph:speaker-high" class="size-[22px]" aria-hidden="true" /></span>
   <span class="ico off"><Icon name="ph:speaker-slash" class="size-[22px]" aria-hidden="true" /></span>
   <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>

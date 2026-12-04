@@ -128,6 +128,8 @@ function heroIntro() {
 const music = setupMusic(reduced);
 
 /* ---------- Envelope stage ---------- */
+/** Seconds the opened card rests in the centre before the page shows: time to read it. */
+const READ_HOLD = 5;
 const stage = document.getElementById('stage');
 const petals = reduced ? null : new Petals(document.getElementById('petals') as HTMLCanvasElement);
 
@@ -250,11 +252,20 @@ if (!stage) {
       .set(card, { zIndex: 10 }, 2.0)
       .to(card, { y: centered, scale: 1.05, duration: 0.6, ease: 'power3.inOut' }, 2.0)
       .to(shell, { y: `+=${vh * 1.1}`, duration: 0.7, ease: 'power2.in' }, 2.0)
-      // 2.65 the card lifts off the top; only then does the page show (no two texts at once)
-      .to(card, { y: away, rotate: -2, duration: 0.45, ease: 'power2.in' }, 2.65)
-      .add(() => petals?.burst(), 2.9)
-      .add(heroIntro, 3.05)
-      .to(stage, { opacity: 0, duration: 0.3, ease: 'power1.inOut' }, 3.1);
+      // 2.60 the card rests in the centre so guests can read it (Darshan: at least 5 s).
+      // A tap on it skips the rest of the wait.
+      .addLabel('read', 2.6)
+      .addLabel('lift', 2.6 + READ_HOLD)
+      // then it lifts off the top; only then does the page show (no two texts at once)
+      .to(card, { y: away, rotate: -2, duration: 0.45, ease: 'power2.in' }, 'lift')
+      .add(() => petals?.burst(), 'lift+=0.25')
+      .add(heroIntro, 'lift+=0.4')
+      .to(stage, { opacity: 0, duration: 0.3, ease: 'power1.inOut' }, 'lift+=0.45');
+    const skip = () => {
+      const t = tl.time();
+      if (t >= tl.labels.read && t < tl.labels.lift) tl.seek('lift', false);
+    };
+    stage.addEventListener('click', skip);
     // QA only (scripts/qa-intro.mjs): ?qa exposes the timeline so frames can be checked at exact times.
     if (qaParams.has('qa')) (window as unknown as { __introTl: gsap.core.Timeline }).__introTl = tl;
   };

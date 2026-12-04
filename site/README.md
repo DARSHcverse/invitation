@@ -38,7 +38,7 @@ npx astro preview    # serve dist/ on :4321, then in another terminal:
 npm run qa:shots     # 390×844 screenshots of every invite: envelope, opening, every screen; fails on console errors or horizontal overflow
 npm run qa:edge      # reduced motion, JS disabled, hostile guest names, Tamil ?to= names
 npm run qa:intro     # envelope opening: frames at 0.2–3.2 s in WebKit + Chrome at 375/390/430 px (pocket visible, flap up, no fading, no double text)
-npm run qa:music     # music: silent on the envelope, starts on first scroll, plays 3 times then stops, pause button, only on /tamil/wedding
+npm run qa:music     # music: silent on the envelope, starts on first scroll, plays the configured times then stops, volume, pause button, on all four pages
 npm run qa:perf      # frame timing of the opening animation at 4× CPU throttle
 npm run og           # re-render public/og/*.jpg link previews (commit them)
 npm run emblems      # re-cut the Ganesha / Vel emblems from ../_source/emblems-original.png
@@ -48,7 +48,9 @@ npm run emblems      # re-cut the Ganesha / Vel emblems from ../_source/emblems-
 
 - Event facts, titles, English copy: `src/content/invites.ts`
 - Tamil family text (verbatim from the printed card, **do not paraphrase**): `src/content/tamil.ts`. `npm run verify` compares it with `../_source/gen_tamil.py`.
-- Music: set `music` on an invite in `invites.ts` (only Tamil wedding has one: `public/audio/tamil-wedding.m4a`, 16.5 s loop with baked-in fades, from Darshan's own video). The envelope tap silently unlocks Web Audio (`src/scripts/music.ts`); it starts with sound on the guest's first scroll, plays 3 times (`PLAYS`), then stops.
+- Music: `music: { src, plays, volume }` on each invite in `invites.ts`. Tamil wedding: `tamil-wedding.m4a` (16.5 s, from Darshan's video, 3 plays). English pages: `a-thousand-years.m4a` (0:18–1:48, 1 play, volume 0.45). Tamil reception: `tamil-reception.m4a` (Marudhani from 1:24, 115 s, 1 play, volume 0.7). The envelope tap silently unlocks Web Audio (`src/scripts/music.ts`); it starts with sound on the guest's first scroll, plays `plays` times, then stops.
+  To recut a clip (start S seconds, length L, fade F):
+  `ffmpeg -ss S -t L -i song.mp3 -af "loudnorm=I=-18:TP=-1.5,afade=t=in:d=1.5,afade=t=out:st=$((L-F)):d=F" -ar 44100 clip.wav && afconvert -f m4af -d aac -b 96000 clip.wav public/audio/NAME.m4a`
 - Emblems (Tamil pages only): Darshan's artwork in `_source/emblems-original.png`, cut into `src/assets/emblems/` by `npm run emblems`, rendered by `src/components/Emblem.astro` as gold-leaf masks.
 - Photos: `src/assets/photos/` (couple photos are `couple-wedding.jpg`, `couple-reception.jpg`). Astro resizes them.
 - After changing names, dates or photos, run `npm run og` with the preview server running, and commit `public/og/`.

@@ -1,8 +1,10 @@
 /**
- * Background music for invites that have it (currently only the Tamil wedding).
+ * Background music for invites that have it (all four; settings in content/invites.ts).
  *
  * Darshan's rules: no sound on the envelope; it starts by itself as soon as the
- * guest begins scrolling inside; it plays the clip 3 times and then stops.
+ * guest begins scrolling inside; it plays the clip `plays` times and then stops.
+ * The Tamil wedding loops a 16.5 s clip 3 times; the others play one long clip
+ * once, cut to about the page's reading time with a fade out baked into the file.
  *
  * Why Web Audio and not <audio>: phones only allow sound that starts from a tap,
  * and a scroll is not a tap. iOS Safari does not count a *muted* <audio>.play()
@@ -10,8 +12,6 @@
  * AudioContext inside the envelope tap is a real, lasting unlock on iOS and
  * Android; the first scroll can then start the music.
  */
-
-const PLAYS = 3;
 
 type State = 'idle' | 'armed' | 'playing' | 'paused' | 'done';
 type AudioSessionNavigator = Navigator & { audioSession?: { type: string } };
@@ -27,6 +27,8 @@ export function setupMusic(reduced: boolean): Music {
   const btn = document.getElementById('music-toggle') as HTMLButtonElement | null;
   const src = btn?.dataset.musicSrc;
   if (!btn || !src) return { unlock() {}, arm() {} };
+  const plays = Math.max(1, Number(btn.dataset.musicPlays) || 1);
+  const volume = Math.min(1, Math.max(0, Number(btn.dataset.musicVolume) || 1));
 
   const AC: typeof AudioContext | undefined =
     window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
@@ -37,8 +39,11 @@ export function setupMusic(reduced: boolean): Music {
   let state: State = 'idle';
   let unlocked = false; // true once unlock() ran inside the guest's tap
 
-  // Download early (267 KB) so the first scroll starts instantly.
-  const bytes = fetch(src).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(`music ${r.status}`))));
+  // Download (0.3-1.3 MB) once the page is idle, so it never competes with the photos,
+  // and is ready before the guest has opened the envelope.
+  let bytes: Promise<ArrayBuffer> | null = null;
+  const load = () =>
+    (bytes ??= fetch(src).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(`music ${r.status}`)))));
 
   // Starting the audio device takes ~250 ms of main thread on a slow phone. Do it
   // while the guest is looking at the envelope, not during the opening animation.
@@ -46,6 +51,7 @@ export function setupMusic(reduced: boolean): Music {
   if (AC) {
     const early = () => {
       ctx ??= new AC();
+      void load().catch(() => {});
     };
     'requestIdleCallback' in window ? requestIdleCallback(early, { timeout: 2000 }) : setTimeout(early, 1200);
   }
@@ -59,7 +65,7 @@ export function setupMusic(reduced: boolean): Music {
 
   async function decoded(): Promise<AudioBuffer> {
     if (buffer) return buffer;
-    const ab = await bytes;
+    const ab = await load();
     buffer = await ctx!.decodeAudioData(ab.slice(0));
     return buffer;
   }
@@ -74,13 +80,13 @@ export function setupMusic(reduced: boolean): Music {
       gain.connect(ctx.destination);
       source = ctx.createBufferSource();
       source.buffer = buf;
-      source.loop = true; // the file has baked-in fades, so the loop point is soft
+      source.loop = plays > 1; // the files have baked-in fades, so a loop point is soft
       source.connect(gain);
       const t = ctx.currentTime;
       gain.gain.setValueAtTime(0, t);
-      gain.gain.linearRampToValueAtTime(1, t + 0.8);
+      gain.gain.linearRampToValueAtTime(volume, t + (plays > 1 ? 0.8 : 2)); // long clips swell in gently
       source.start(t);
-      source.stop(t + buf.duration * PLAYS); // exactly 3 plays, then silence
+      source.stop(t + buf.duration * plays); // exactly `plays` times, then silence
       const mine = source;
       source.onended = () => {
         if (source === mine && state === 'playing') {
@@ -113,7 +119,7 @@ export function setupMusic(reduced: boolean): Music {
       state = 'paused'; // guest turned it off before it started
       onFirstMove();
     } else {
-      void play(); // paused-before-start, or finished its 3 plays: start again
+      void play(); // paused-before-start, or finished: start again
       return;
     }
     ui();

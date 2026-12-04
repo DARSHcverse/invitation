@@ -5,6 +5,7 @@
 //  - no envelope layer is faded while it overlaps the card
 //  - card text and page text are never visible at the same time
 //  - the music button is never on the envelope
+//  - the card rests, readable, for 5 s; a tap then skips the wait
 // Runs in WebKit (Safari's engine) and Chrome. Needs a running preview server.
 // Usage: node scripts/qa-intro.mjs [baseUrl] [outDir]
 import { chromium, webkit } from 'playwright-core';
@@ -12,7 +13,8 @@ import { mkdir } from 'node:fs/promises';
 
 const base = process.argv[2] ?? 'http://localhost:4321';
 const out = process.argv[3] ?? 'qa-intro';
-const TIMES = [0.2, 0.6, 1.0, 1.5, 2.2, 2.8, 3.2];
+// 2.6-7.6 s the card rests in the centre for reading; it lifts at 7.6 (label 'lift').
+const TIMES = [0.2, 0.6, 1.0, 1.5, 2.2, 2.8, 5.0, 7.8, 8.2];
 const SIZES = [[375, 667], [390, 844], [430, 932]];
 const SLUGS = ['wedding', 'reception', 'tamil/wedding', 'tamil/reception'];
 const ENGINES = [['webkit', webkit, {}], ['chrome', chromium, { channel: 'chrome' }]];
@@ -82,7 +84,7 @@ for (const [name, type, opts] of ENGINES) {
         await page.screenshot({ path: `${out}/${tag}-${at.toFixed(1)}.png` });
         const p = await page.evaluate(probe);
         if (p.gone) {
-          if (at < 3.0) issues.push(`${at}s stage already gone`);
+          if (at < 7.9) issues.push(`${at}s stage already gone`);
           continue;
         }
         if (p.pocketOnScreen && !p.pocketOnTop) issues.push(`${at}s pocket not on top (hit ${p.pocketCenterHit})`);
@@ -97,10 +99,18 @@ for (const [name, type, opts] of ENGINES) {
       // A second tap during the animation must do nothing; afterwards the page is open and scrollable.
       const count = await page.evaluate(() => window.__introTl.getChildren(false).length);
       if (count < 20) issues.push('timeline was rebuilt by the second tap');
+      const lift = await page.evaluate(() => window.__introTl.labels.lift);
+      if (Math.abs(lift - 7.6) > 0.01) issues.push(`reading hold ends at ${lift}s, expected 7.6s`);
+      // During the reading hold a tap on the card skips straight to the lift.
+      await page.evaluate(() => { window.__introTl.seek(4, true); });
+      const before = await page.evaluate(() => window.__introTl.time());
+      await page.locator('#stage').tap({ force: true, position: { x: 20, y: 20 } });
+      const after = await page.evaluate(() => window.__introTl.time());
+      if (!(before < lift && after >= lift)) issues.push(`tap during the hold did not skip (${before} -> ${after})`);
       await page.evaluate(() => { window.__introTl.play(); });
       await page.waitForTimeout(1500);
       const end = await page.evaluate(() => ({ stage: !!document.getElementById('stage'), locked: document.documentElement.classList.contains('locked') }));
-      if (end.stage || end.locked) issues.push(`after 4.4s: stage=${end.stage} locked=${end.locked}`);
+      if (end.stage || end.locked) issues.push(`at the end: stage=${end.stage} locked=${end.locked}`);
       if (errors.length) issues.push(`page errors: ${errors}`);
       console.log(`${issues.length ? 'FAIL' : 'PASS'}  ${tag}${issues.length ? '\n      ' + issues.join('\n      ') : ''}`);
       fails += issues.length ? 1 : 0;

@@ -17,7 +17,7 @@ await page.evaluate(() => {
   requestAnimationFrame(loop);
 });
 await page.tap('#seal', { force: true });
-await page.waitForTimeout(5200);
+await page.waitForTimeout(9200); // whole intro, including the 5 s reading hold
 const f = await page.evaluate(() => window.__frames.slice(2));
 f.sort((a, b) => a - b);
 const pct = (p) => f[Math.floor(f.length * p)].toFixed(1);

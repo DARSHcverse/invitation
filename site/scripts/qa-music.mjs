@@ -1,6 +1,7 @@
 // Music QA with the strict mobile autoplay rule (sound only after a user gesture).
 // Records every Web Audio start/stop so we can prove: silent on the envelope,
-// starts on the first scroll inside, scheduled to stop after exactly 3 plays.
+// starts on the first scroll inside, scheduled to stop after the configured plays
+// (Tamil wedding: 16.5 s clip x3; the other pages: one long clip once, quieter).
 // Needs a running preview server. Usage: node scripts/qa-music.mjs [baseUrl]
 import { chromium } from 'playwright-core';
 const base = process.argv[2] ?? 'http://localhost:4321';
@@ -18,6 +19,8 @@ await ctx.addInitScript(() => {
     log.srcs.push({ node: this, dur: this.buffer?.duration ?? 0, loop: this.loop, startAt: when || this.context.currentTime, stopAt: null });
     return start.call(this, when, ...r);
   };
+  const ramp = AudioParam.prototype.linearRampToValueAtTime;
+  AudioParam.prototype.linearRampToValueAtTime = function (v, t) { log.volume = v; return ramp.call(this, v, t); };
   P.stop = function (when = 0) {
     const rec = log.srcs.find((s) => s.node === this);
     if (rec && rec.stopAt === null) rec.stopAt = when;
@@ -36,7 +39,7 @@ const state = () => page.evaluate(() => {
   return {
     btn: b.hidden ? 'hidden' : b.dataset.state, pressed: b.getAttribute('aria-pressed'),
     ctx: c ? c.state : 'none', musicStarts: music.length,
-    loop: m?.loop, plays: m && m.stopAt ? +((m.stopAt - m.startAt) / m.dur).toFixed(2) : null,
+    loop: m?.loop, volume: a.volume, dur: m ? +m.dur.toFixed(1) : null, plays: m && m.stopAt ? +((m.stopAt - m.startAt) / m.dur).toFixed(2) : null,
   };
 });
 let ok = true;
@@ -70,8 +73,21 @@ await page.mouse.wheel(0, 600); await page.waitForTimeout(400);
 s = await state(); expect('scrolling after it finished does not start it again', s.musicStarts === 1, s);
 await page.tap('#music-toggle'); await page.waitForTimeout(500);
 s = await state(); expect('guest can replay it with the button', s.btn === 'playing' && s.musicStarts === 2 && s.plays === 3, s);
-for (const slug of ['wedding', 'reception', 'tamil/reception']) {
-  await page.goto(`${base}/${slug}`); s = await state(); expect(`no music on /${slug}`, s === null, s);
+// The other three: same rules; one long clip played once, faded out in the file.
+for (const [slug, dur, volume] of [['wedding', 90, 0.45], ['reception', 90, 0.45], ['tamil/reception', 115, 0.7]]) {
+  await page.goto(`${base}/${slug}`, { waitUntil: 'networkidle' });
+  await page.waitForTimeout(2500);
+  s = await state(); expect(`/${slug} before tap: nothing playing`, s.musicStarts === 0 && s.btn === 'hidden', s);
+  await page.tap('#seal', { force: true });
+  await page.waitForFunction(() => !document.getElementById('stage'), null, { timeout: 12000 });
+  await page.waitForTimeout(1500);
+  s = await state(); expect(`/${slug} inside, before scroll: silent, armed`, s.musicStarts === 0 && s.btn === 'armed', s);
+  await page.mouse.wheel(0, 600); await page.waitForTimeout(800);
+  s = await state();
+  expect(`/${slug} first scroll: plays the ${dur} s clip once, no loop, volume ${volume}`, s.btn === 'playing' && s.musicStarts === 1 && s.loop === false && s.plays === 1 && Math.round(s.dur) === dur && s.volume === volume, s);
+  await page.evaluate(() => window.__audio.srcs.filter((x) => x.dur > 1).at(-1).node.stop());
+  await page.waitForTimeout(400);
+  s = await state(); expect(`/${slug} at the end: stops, button shows play`, s.btn === 'done', s);
 }
 expect('no page errors', errors.length === 0, errors);
 await browser.close();

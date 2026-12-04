@@ -54,7 +54,7 @@ const dust = Array.from({ length: 14 }, (_, i) => ({
 
       <div class="layer env-card paper gold-frame" id="env-card" aria-hidden="true">
         <div class="grain" aria-hidden="true"></div>
-        <div class="card-inner">
+        <div class:list={["card-inner", { ta }]}>
           {ta ? (
             <>
               <span class="card-emblem"><Emblem name="ganesha" tone="deep" size="100%" shine={false} /></span>
@@ -227,6 +227,15 @@ const dust = Array.from({ length: 14 }, (_, i) => ({
   .card-ta { font-size: 5.4cqh; margin-top: 1cqh; }
   .card-date { font-size: 8cqh; letter-spacing: 0.18em; margin-top: 2cqh; line-height: 1.1; }
   .card-time { font-size: 5.6cqh; letter-spacing: 0.12em; text-transform: uppercase; }
+  /* Tamil cards carry two more lines (Ganesha, Tamil title, Tamil names): tighter type so the
+     time stays inside the gold frame lines (frame sits 10-15px in from the card edge). */
+  .card-inner.ta { padding-block: 0; }
+  .ta .card-emblem { width: 15cqh; height: 15cqh; margin-bottom: 0.5cqh; }
+  .ta .card-title { font-size: 5.6cqh; line-height: 1.3; }
+  .ta .card-names { font-size: 13cqh; line-height: 1.02; margin-top: 0.8cqh; }
+  .ta .card-ta { font-size: 4.8cqh; margin-top: 0.6cqh; }
+  .ta .card-date { font-size: 7cqh; margin-top: 1.2cqh; }
+  .ta .card-time { font-size: 4.8cqh; }
 
   /* Front pocket: one piece of silk with a V notch cut into the top. */
   .env-pocket { z-index: 3; }

@@ -49,8 +49,8 @@ export interface Invite {
   countdownTitle: string;
   countdownTitleTa?: string;
   closingLine: string;
-  /** Optional background music (public/ path). Starts on the first scroll inside, plays 3 times; guests can pause it. */
-  music?: string;
+  /** Optional background music. Starts on the first scroll inside; guests can pause or replay it. */
+  music?: Music;
   event: EventInfo;
 }
 
@@ -86,6 +86,14 @@ const RECEPTION_EVENT: EventInfo = {
   calendarDetails: 'Reception 6.30 p.m. - 11.00 p.m.',
 };
 
+/**
+ * Background music. Each file is cut, loudness-matched and faded in advance (see site/README.md).
+ * plays: how many times the clip plays back to back. volume: 0-1, kept low on the English pages.
+ * The long clips last about as long as a guest takes to read the page (~90 s English, ~2 min Tamil).
+ */
+export interface Music { src: string; plays: number; volume: number }
+const THOUSAND_YEARS: Music = { src: '/audio/a-thousand-years.m4a', plays: 1, volume: 0.45 }; // 0:18-1:48, 9 s fade out
+
 export const invites: Invite[] = [
   {
     id: 'wedding',
@@ -104,6 +112,7 @@ export const invites: Invite[] = [
     heroPlace: 'Mukkulathur Cultural Hall, Colombo',
     countdownTitle: 'Counting down to our wedding day',
     closingLine: 'We hope to see you there',
+    music: THOUSAND_YEARS,
     event: WEDDING_EVENT,
   },
   {
@@ -123,6 +132,7 @@ export const invites: Invite[] = [
     heroPlace: 'The Kingsbury, Colombo',
     countdownTitle: 'Counting down to our reception',
     closingLine: 'Join us for an evening to remember',
+    music: THOUSAND_YEARS,
     event: RECEPTION_EVENT,
   },
   {
@@ -145,7 +155,7 @@ export const invites: Invite[] = [
     countdownTitle: 'until our wedding day',
     countdownTitleTa: 'திருமணத்திற்கு இன்னும்',
     closingLine: 'நன்றி',
-    music: '/audio/tamil-wedding.m4a',
+    music: { src: '/audio/tamil-wedding.m4a', plays: 3, volume: 1 }, // 16.5 s clip from Darshan's video
     event: {
       ...WEDDING_EVENT,
       timeNote: 'Mesha Lagnam · Abhijeet Muhurtham, followed by lunch',
@@ -173,6 +183,7 @@ export const invites: Invite[] = [
     countdownTitle: 'until our reception',
     countdownTitleTa: 'வரவேற்பு விழாவிற்கு இன்னும்',
     closingLine: 'நன்றி',
+    music: { src: '/audio/tamil-reception.m4a', plays: 1, volume: 0.7 }, // Marudhani from 1:24, 115 s, 10 s fade out
     event: {
       ...RECEPTION_EVENT,
       ta: { weekdayDate: '13 February 2027 · சனிக்கிழமை', venue: 'தி கிங்ஸ்பரி, கொழும்பு' },

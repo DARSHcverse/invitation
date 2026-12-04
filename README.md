@@ -4,10 +4,10 @@ Four mobile-first invitations, built as one Astro site in [`site/`](site/README.
 
 | Link | Audience | Theme |
 |---|---|---|
-| `/wedding` | Bride's mother's side, English | red silk |
-| `/reception` | Bride's mother's side, English | green brocade |
+| `/wedding` | Bride's mother's side, English (with music) | red silk |
+| `/reception` | Bride's mother's side, English (with music) | green brocade |
 | `/tamil/wedding` | Tamil side, Tamil + English (with music) | red silk |
-| `/tamil/reception` | Tamil side, Tamil + English | green brocade |
+| `/tamil/reception` | Tamil side, Tamil + English (with music) | green brocade |
 
 Personal links: `/wedding#Ahamed-Family` shows "Dear Ahamed Family,"; on the Tamil pages it fills "To திரு. திருமதி …".
 
@@ -39,4 +39,4 @@ More detail (commands, QA scripts, content editing): [`site/README.md`](site/REA
 - Sister's name spelled ரிசன்தி (hard to read on the print).
 - English cards use "Watford" (printed card says "Waltford").
 - The phone number 077 3521879 is visible to anyone with the link.
-- The Tamil wedding music comes from Darshan's own video; make sure the song's rights allow sharing on a public link.
+- Music: the Tamil wedding clip is from Darshan's own video; the other pages use commercial songs (Christina Perri, "A Thousand Years"; "Marudhani" from Sakkarakatti). Personal invitation links are low risk, but make sure you are comfortable sharing them on a public link.
