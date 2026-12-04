@@ -47,6 +47,7 @@ export const RECEPTION_PARAS = {
 
 export const HOSTS_INTRO = 'தங்கள் நல்வரவை அன்புடன் எதிர்நோக்கும்';
 
+// Degrees in .reading carry a line above: still studying, not yet awarded (Darshan, Dec 2026).
 export const HOSTS = {
   groom: {
     label: 'தங்கள் அன்புள்ள',
@@ -54,7 +55,7 @@ export const HOSTS = {
     address: 'இல.15, நெஷனல் ஹவுஸிங்,<br>தல்துவ, அவிசாவளை.',
     phoneLabel: 'தொ.இல:',
     siblings: [
-      ['சகோதரன்:', 'S. சஞ்சய், M.B.B.S.,'],
+      ['சகோதரன்:', 'S. சஞ்சய், <span class="reading" title="Currently studying">M.B.B.S.</span>,'],
       ['சகோதரன்:', 'S. சபேஸ்'],
     ],
     family: 'திரு.திருமதி P.K. ஜெயராஜா – மகேஸ்வரி<br>திரு.திருமதி M. சுரேஸ் – சசிகலா',
@@ -65,7 +66,7 @@ export const HOSTS = {
     address: 'வாட்ஃபோர்ட், லண்டன்',
     // open item 2: confirm the spelling ரிசன்தி
     siblings: [
-      ['சகோதரி:', 'S. ரிசன்தி B.Med Sc.,'],
+      ['சகோதரி:', 'S. ரிசன்தி <span class="reading" title="Currently studying">B.Med Sc.</span>,'],
       ['சகோதரன்:', 'S. ஹஸ்னக'],
     ],
   },
@@ -77,7 +78,7 @@ export const KIN = [
     strong: true,
     html: 'திரு.திருமதி S. விஜயகுமார் – சிவஜோதி <span class="text-accent">(SVS பார்மஸி)</span><br>தெய்வத்திரு. S. சுதர்சன்',
   },
-  { label: 'மைத்துனர்கள்:', strong: true, html: 'V. கவின், S. ஜஸ்வின்' },
+  { label: 'மைத்துனர்கள்:', strong: true, html: 'V. கவின், V. ஜஸ்வின்' },
   {
     label: 'மாமன்கள்:',
     strong: false,

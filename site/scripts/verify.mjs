@@ -14,6 +14,7 @@ const PAGES = {
 const textOf = (html) =>
   html
     .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<svg[\s\S]*?<\/svg>/g, ' ')
+    .replace(/<\/?(?:span|b|i|a)\b[^>]*>/g, '') // inline tags add no space (e.g. the .reading degree line)
     .replace(/<[^>]+>/g, ' ')
     .replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/&#39;/g, "'").replace(/&quot;/g, '"')
     .replace(/\s+/g, ' ')

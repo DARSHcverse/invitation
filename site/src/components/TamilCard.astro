@@ -51,14 +51,14 @@ const title = TITLES[invite.kind];
         <p class="lab">{HOSTS.groom.label}</p>
         <p class="font-extrabold">{HOSTS.groom.names}</p>
         <p><span set:html={HOSTS.groom.address} /><br />{HOSTS.groom.phoneLabel} <a class="text-main font-semibold underline decoration-gold-2 underline-offset-4" href={`tel:${PHONE.tel}`}>{PHONE.display}</a></p>
-        <p>{HOSTS.groom.siblings.map(([l, n], i) => <>{i > 0 && <br />}<span class="lab">{l}</span> {n}</>)}</p>
+        <p>{HOSTS.groom.siblings.map(([l, n], i) => <>{i > 0 && <br />}<span class="lab">{l}</span> <span set:html={n} /></>)}</p>
         <p set:html={HOSTS.groom.family} />
       </div>
       <div class="host">
         <p class="lab">{HOSTS.bride.label}</p>
         <p class="font-extrabold">{HOSTS.bride.names}</p>
         <p>{HOSTS.bride.address}</p>
-        <p>{HOSTS.bride.siblings.map(([l, n], i) => <>{i > 0 && <br />}<span class="lab">{l}</span> {n}</>)}</p>
+        <p>{HOSTS.bride.siblings.map(([l, n], i) => <>{i > 0 && <br />}<span class="lab">{l}</span> <span set:html={n} /></>)}</p>
       </div>
     </div>
 
@@ -95,6 +95,18 @@ const title = TITLES[invite.kind];
   .host { padding: 16px 18px; background: rgb(255 253 246 / 0.8); box-shadow: inset 0 0 0 1px rgb(214 177 98 / 0.6); border-radius: 6px; }
   .host p + p { margin-top: 6px; }
   .lab { color: var(--c-accent); font-weight: 600; }
+  /* A degree still being studied: a line ABOVE it, as on printed Tamil invitations.
+     Drawn with a pseudo-element, not text-decoration: overline, because Chrome puts an overline
+     at the top of the tall Tamil line box (far above the letters) while Safari puts it close. */
+  .tcard :global(.reading) { position: relative; display: inline-block; }
+  .tcard :global(.reading)::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0.1em;
+    bottom: calc(100% - var(--reading-top, 0.42em));
+    border-top: 1.5px solid currentColor;
+  }
   .welcome { display: grid; gap: 4px; font-size: 13px; line-height: 1.6; }
   .welcome div { display: grid; grid-template-columns: minmax(0, 1.05fr) 14px minmax(0, 1fr); text-align: start; }
   .welcome div::before { content: '–'; grid-column: 2; grid-row: 1; text-align: center; color: var(--color-gold-3); }
