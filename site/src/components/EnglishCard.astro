@@ -20,10 +20,10 @@ const e = invite.event;
   ) : (
     <>
       <p class="fam">Mr. &amp; Mrs. M. Subramaniyam</p>
-      <p class="place">Thalduwa, Avissawella</p>
+      {withDeity && <p class="place">Thalduwa, Avissawella</p>}
       <p class="and">and</p>
-      <p class="fam">Mr. &amp; Mrs. Susiri Gurusinghe</p>
-      <p class="place">Watford, London, United Kingdom</p>
+      <p class="fam">{withDeity ? 'Mr. & Mrs. Susiri Gurusinghe' : 'Mr. & Mrs. Gurusinghe'}</p>
+      {withDeity && <p class="place">Watford, London, United Kingdom</p>}
       <p class="lead">
         {withDeity
           ? 'request the pleasure of your company with family and friends at the wedding reception of their children'
@@ -34,9 +34,19 @@ const e = invite.event;
     </>
   )}
 
-  <p class="person"><span class="hon">Selvan</span> <span class="font-script nm">S. Darshan</span><span class="deg">B.I.T. (Dist.) (Aus)</span></p>
-  <p class="and">with</p>
-  <p class="person"><span class="hon">Selvi</span> <span class="font-script nm">S. Vihini</span><span class="deg">B.C.S. (Dist.) (UK)</span></p>
+  {withDeity ? (
+    <>
+      <p class="person"><span class="hon">Selvan</span> <span class="font-script nm">S. Darshan</span><span class="deg">B.I.T. (Dist.) (Aus)</span></p>
+      <p class="and">with</p>
+      <p class="person"><span class="hon">Selvi</span> <span class="font-script nm">S. Vihini</span><span class="deg">B.C.S. (Dist.) (UK)</span></p>
+    </>
+  ) : (
+    <>
+      <p class="person"><span class="font-script nm">Darshan</span></p>
+      <p class="and">with</p>
+      <p class="person"><span class="font-script nm">Vihini</span></p>
+    </>
+  )}
 
   {wedding && withDeity && (
     <>
