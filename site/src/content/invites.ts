@@ -113,7 +113,13 @@ export const invites: Invite[] = [
     countdownTitle: 'Counting down to our wedding day',
     closingLine: 'We hope to see you there',
     music: THOUSAND_YEARS,
-    event: WEDDING_EVENT,
+    // English wedding runs to 3.00 p.m. (Darshan, Dec 2026); the Tamil page keeps the muhurtham times.
+    event: {
+      ...WEDDING_EVENT,
+      endUtc: '20270210T093000Z',
+      time: '10.00 a.m. – 3.00 p.m.',
+      calendarDetails: 'Wedding 10.00 a.m. - 3.00 p.m., followed by lunch.',
+    },
   },
   {
     id: 'reception',

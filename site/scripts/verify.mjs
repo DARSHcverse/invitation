@@ -89,7 +89,9 @@ const FACTS = {
   reception: ['13 February 2027', '6.30 p.m. – 11.00 p.m.', 'The Kingsbury Colombo', '48 Janadhipathi Mawatha, Colombo 00100'],
 };
 for (const [k, text] of Object.entries(pages)) {
-  for (const f of FACTS[k.endsWith('wedding') ? 'wedding' : 'reception']) {
+  const facts = FACTS[k.endsWith('wedding') ? 'wedding' : 'reception'];
+  // The English wedding ends at 3.00 p.m.; the Tamil wedding keeps the muhurtham 10.00 a.m. – 12.50 p.m.
+  for (const f of k === 'wedding' ? facts.map((x) => x.replace('12.50 p.m.', '3.00 p.m.')) : facts) {
     checked++;
     if (!text.includes(f)) {
       fail++;
